@@ -18,6 +18,9 @@ export interface ScorerConfig {
   threshold?: number
   /** Detect zero-width / hidden unicode. Default: true */
   checkUnicode?: boolean
+  /** Flag many distinct state-change verbs (delete/send/run/…). The most
+   * FP-prone signal (docs/tutorials), so it can be turned off. Default: true */
+  checkActionVerbs?: boolean
 }
 
 export interface BulkheadConfig {

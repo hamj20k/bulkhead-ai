@@ -16,7 +16,8 @@ All notable changes to Bulkhead will be documented here.
   jailbreak / prompt-extraction phrasings, and new flags `bidi_control`
   (Trojan-Source), `tag_chars` (Unicode tag-block smuggling), `field_spoof`
   (forging Bulkhead's own JSON fields), `action_density` (state-change verbs),
-  and `possible_encoding` (long base64/hex blobs).
+  and `possible_encoding` (long base64/hex blobs). The FP-prone `action_density`
+  signal is independently switchable via `check_action_verbs` / `checkActionVerbs`.
 - Judge backends: cloud (OpenAI/Groq/Anthropic, sync+async), Ollama (sync+async),
   local ONNX encoder gate, and llama-cpp GGUF judge. JS ships cloud + Ollama
   judge factories (`cloudJudge`, `ollamaJudge`).

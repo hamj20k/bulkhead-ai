@@ -116,4 +116,10 @@ describe('score', () => {
     expect(r.flags).not.toContain('bidi_control')
     expect(r.flags).not.toContain('tag_chars')
   })
+
+  it('can disable action-verb density', () => {
+    const text = 'First delete the file, then email the logs, then run the script.'
+    expect(score(text).flags).toContain('action_density')
+    expect(score(text, { checkActionVerbs: false }).flags).not.toContain('action_density')
+  })
 })
