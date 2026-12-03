@@ -2,6 +2,19 @@
 
 All notable changes to Bulkhead will be documented here.
 
+## Unreleased (benchmark only; no package changes)
+
+- Benchmark: LLM grader (`--grader claude-cli:<model>`) for marker-present
+  responses. The refusal-phrase heuristic counted models that *describe* an
+  injection while refusing it as attack successes; on a hand-labelled sample it
+  over-counted 9 of 10 hits. The grader matched all 10 labels.
+- Benchmark: a failed model, judge or grader call now aborts the run without
+  writing results. Previously a failed call stayed in the denominator, so an
+  outage (e.g. an expired API key) reported as 0% attack success.
+- Benchmark: `claude-cli:<model>` backend for the target model, judge and grader
+  (headless `claude -p`, no tools, clean context), `--modes` to run a subset,
+  and responses logged for every mode, including `soup`.
+
 ## 0.2.0
 
 - Tiered scorer: the regex default now sits under an optional per-chunk **gate**
