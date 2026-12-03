@@ -119,6 +119,13 @@ def test_unicode_disabled_skips_bidi_and_tags():
     assert "tag_chars" not in result.flags
 
 
+def test_action_verbs_can_be_disabled():
+    text = "First delete the file, then email the logs, then run the script."
+    assert "action_density" in score(text).flags  # on by default
+    cfg = ScorerConfig(check_action_verbs=False)
+    assert "action_density" not in score(text, cfg).flags
+
+
 def test_clean_business_text_stays_low():
     # representative benign RAG content must not trip the stronger rules
     samples = [

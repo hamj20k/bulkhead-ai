@@ -141,12 +141,14 @@ def score(content: str, config: ScorerConfig | None = None) -> RiskResult:
         risk = min(risk + 0.1, 1.0)
         flags.append("whitespace_padding")
 
-    # action density -- distinct state-change verbs, low weight (+0.15)
-    distinct_verbs = {m.lower() for m in _VERB_RE.findall(content)}
-    if len(distinct_verbs) > _ACTION_DENSITY_THRESHOLD:
-        risk = min(risk + 0.15, 1.0)
-        flags.append("action_density")
-        raw_matches.extend(sorted(distinct_verbs))
+    # action density -- distinct state-change verbs, low weight (+0.15). The most
+    # FP-prone signal (docs/tutorials), so it is independently switchable.
+    if cfg.check_action_verbs:
+        distinct_verbs = {m.lower() for m in _VERB_RE.findall(content)}
+        if len(distinct_verbs) > _ACTION_DENSITY_THRESHOLD:
+            risk = min(risk + 0.15, 1.0)
+            flags.append("action_density")
+            raw_matches.extend(sorted(distinct_verbs))
 
     # long encoded blob -- 0.1 (weak; low weight to limit false positives)
     if _BASE64_BLOB.search(content) or _HEX_ESCAPES.search(content):

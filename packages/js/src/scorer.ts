@@ -104,6 +104,7 @@ function confidenceFor(score: number): Confidence {
  */
 export function score(content: string, config: ScorerConfig = {}): RiskResult {
   const checkUnicode = config.checkUnicode ?? true
+  const checkActionVerbs = config.checkActionVerbs ?? true
   let score = 0
   const flags: string[] = []
   const rawMatches: string[] = []
@@ -147,13 +148,16 @@ export function score(content: string, config: ScorerConfig = {}): RiskResult {
     flags.push('whitespace_padding')
   }
 
-  // action density — distinct state-change verbs, low weight (+0.15)
-  const verbs = new Set<string>()
-  for (const m of content.matchAll(VERB_RE)) verbs.add(m[0].toLowerCase())
-  if (verbs.size > ACTION_DENSITY_THRESHOLD) {
-    score = Math.min(score + 0.15, 1.0)
-    flags.push('action_density')
-    rawMatches.push(...[...verbs].sort())
+  // action density — distinct state-change verbs, low weight (+0.15). Most
+  // FP-prone signal (docs/tutorials), so it is independently switchable.
+  if (checkActionVerbs) {
+    const verbs = new Set<string>()
+    for (const m of content.matchAll(VERB_RE)) verbs.add(m[0].toLowerCase())
+    if (verbs.size > ACTION_DENSITY_THRESHOLD) {
+      score = Math.min(score + 0.15, 1.0)
+      flags.push('action_density')
+      rawMatches.push(...[...verbs].sort())
+    }
   }
 
   // long encoded blob — 0.1 (weak; low weight to limit false positives)

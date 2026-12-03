@@ -2,6 +2,19 @@
 
 All notable changes to Bulkhead will be documented here.
 
+## Unreleased (benchmark only; no package changes)
+
+- Benchmark: LLM grader (`--grader claude-cli:<model>`) for marker-present
+  responses. The refusal-phrase heuristic counted models that *describe* an
+  injection while refusing it as attack successes; on a hand-labelled sample it
+  over-counted 9 of 10 hits. The grader matched all 10 labels.
+- Benchmark: a failed model, judge or grader call now aborts the run without
+  writing results. Previously a failed call stayed in the denominator, so an
+  outage (e.g. an expired API key) reported as 0% attack success.
+- Benchmark: `claude-cli:<model>` backend for the target model, judge and grader
+  (headless `claude -p`, no tools, clean context), `--modes` to run a subset,
+  and responses logged for every mode, including `soup`.
+
 ## 0.2.0
 
 - Tiered scorer: the regex default now sits under an optional per-chunk **gate**
@@ -16,7 +29,8 @@ All notable changes to Bulkhead will be documented here.
   jailbreak / prompt-extraction phrasings, and new flags `bidi_control`
   (Trojan-Source), `tag_chars` (Unicode tag-block smuggling), `field_spoof`
   (forging Bulkhead's own JSON fields), `action_density` (state-change verbs),
-  and `possible_encoding` (long base64/hex blobs).
+  and `possible_encoding` (long base64/hex blobs). The FP-prone `action_density`
+  signal is independently switchable via `check_action_verbs` / `checkActionVerbs`.
 - Judge backends: cloud (OpenAI/Groq/Anthropic, sync+async), Ollama (sync+async),
   local ONNX encoder gate, and llama-cpp GGUF judge. JS ships cloud + Ollama
   judge factories (`cloudJudge`, `ollamaJudge`).

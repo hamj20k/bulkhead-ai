@@ -18,6 +18,9 @@ JudgeOnError = Literal["auto", "fail_open", "fail_closed"]
 class ScorerConfig:
     threshold: float = 0.7
     check_unicode: bool = True
+    # action-verb density is the most false-positive-prone signal (docs/tutorials
+    # full of delete/build/deploy/run); turn it off when indexing such corpora.
+    check_action_verbs: bool = True
 
 
 @dataclass

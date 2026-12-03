@@ -18,6 +18,7 @@ build/
 
 # Benchmark run output (regenerated locally)
 benchmark/responses.jsonl
+benchmark/.cli-*/
 
 # OS / editor
 .DS_Store
